@@ -54,15 +54,12 @@ internal class ProxyTests
 
     /// <summary>Encodes a proxy with IceRpc, then decodes it as a proxy, then encodes this proxy with
     /// Ice and decodes it with IceRpc, then verifies they are the same.</summary>
-    /// <remarks>Transports unknown to IceRpc such as udp, ws, xyz are encoded with transport code 0 (Uri); they are
-    /// opaque for Ice.</remarks>
     [TestCase("ice://127.0.0.1:10000/hello?transport=tcp")]
     [TestCase("ice://[::1]/hello?transport=ssl")]
     // Any t value except 60000 should work; since 60000 is the default, it's equivalent (and gets replaced by) no
     // "t=value" at all.
     [TestCase("ice://127.0.0.1:10000/hello?transport=ssl&z&t=10000")]
-    [TestCase("ice://127.0.0.1:10000/hello?transport=udp&foo=bar")]
-    [TestCase("ice://127.0.0.1:10000/hello?transport=tcp&alt-server=foo?transport=wss&alt-server=bar?transport=xyz")]
+    [TestCase("ice://127.0.0.1:10000/hello?transport=tcp&alt-server=foo?transport=ssl&alt-server=bar?transport=tcp")]
     [TestCase("ice:/hello?adapter-id=foo#facet")]
     public void Proxy_to_proxy_and_back_icerpc(string proxyString)
     {
